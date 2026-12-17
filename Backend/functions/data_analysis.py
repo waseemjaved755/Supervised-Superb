@@ -12,13 +12,18 @@ def analyze_dataset(df):
 
     duplicate_rows =  int(df.duplicated().sum())
 
+    numerical_columns = df.select_dtypes(include=["number"]).columns.tolist()
+    categorical_columns = df.select_dtypes(include=["object","category","bool"]).columns.tolist()
+
     result = {
-        "Total_rows": int(total_rows),
-        "Total_columns": int(total_columns),
-        "Column_names": column_names,
-        "Missing_values": missing_values,
-        "Data_types": data_types,
-        "Duplicate_rows": duplicate_rows
+        "Total rows": int(total_rows),
+        "Total columns": int(total_columns),
+        "Column names": column_names,
+        "Missing values": missing_values,
+        "Data types": data_types,
+        "Duplicate rows": duplicate_rows,
+        "Numerical columns": numerical_columns,
+        "Categorical columns": categorical_columns
     }
 
     return result
